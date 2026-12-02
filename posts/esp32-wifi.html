@@ -4,23 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ESP32 连不上 WiFi，最后是路由器的问题 · ZERO</title>
+<link rel="icon" href="../assets/avatar.png">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<div class="wrap">
 
-  <header class="masthead">
+<div class="progress" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="masthead-inner">
     <a class="mark" href="../index.html"><img class="avatar" src="../assets/avatar.png" alt="ZERO">ZERO</a>
     <nav>
       <a href="../index.html">首页</a>
       <a href="../about.html">关于</a>
+      <button class="theme-toggle" type="button" aria-label="切换深浅色">☾</button>
     </nav>
-  </header>
+  </div>
+</header>
 
+<div class="layout">
   <article>
     <header>
       <h1>ESP32 连不上 WiFi，最后是路由器的问题</h1>
     </header>
+
+    <details class="toc-inline">
+      <summary>目录</summary>
+      <ul class="toc-list"></ul>
+    </details>
 
     <p>前两天想给 ESP32 加个网页，手机连上来就能看温度。代码写完，串口一直打印连接超时。试了两个晚上。</p>
 
@@ -73,10 +84,15 @@ void loop() {}</pre>
       <li>串口里加一句 <code>WiFi.printDiag(Serial)</code>，能看到它扫到了哪些网络，比我这二十个点有用得多。</li>
     </ul>
 
+    <nav class="post-nav">
+      <a class="prev" href="devc-pitfalls.html">Dev-C++ 里我踩过的三个坑</a>
+      <span></span>
+    </nav>
+
     <section class="comments">
       <h2>讨论</h2>
       <script src="https://giscus.app/client.js"
-        data-repo="sunyulin001/sunyulin001.github.io"
+        data-repo="zeroclear2013/zeroclear2013.github.io"
         data-repo-id="R_kgDOPyydsg"
         data-category="Announcements"
         data-category-id="DIC_kwDOPyydss4DMc5c"
@@ -95,10 +111,21 @@ void loop() {}</pre>
     <div class="back"><a href="../index.html">← 回首页</a></div>
   </article>
 
+  <aside class="toc-side">
+    <div class="toc-sticky">
+      <p class="toc-title">目 录</p>
+      <ul class="toc-list"></ul>
+    </div>
+  </aside>
+</div>
+
+<div class="wrap">
   <footer>
     <span>© 2026 ZERO</span>
   </footer>
-
 </div>
+
+<button class="to-top" type="button" aria-label="回到顶部">↑</button>
+<script src="../site.js"></script>
 </body>
 </html>

@@ -4,19 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>关于 · ZERO</title>
+<link rel="icon" href="assets/avatar.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
 
-  <header class="masthead">
+<header class="masthead">
+  <div class="masthead-inner">
     <a class="mark" href="index.html"><img class="avatar" src="assets/avatar.png" alt="ZERO">ZERO</a>
     <nav>
       <a href="index.html">首页</a>
       <a href="about.html" aria-current="page">关于</a>
+      <button class="theme-toggle" type="button" aria-label="切换深浅色">☾</button>
     </nav>
-  </header>
+  </div>
+</header>
 
+<div class="wrap">
   <article>
     <header>
       <h1>关于</h1>
@@ -47,7 +51,9 @@
   <footer>
     <span>© 2026 ZERO</span>
   </footer>
-
 </div>
+
+<button class="to-top" type="button" aria-label="回到顶部">↑</button>
+<script src="site.js"></script>
 </body>
 </html>

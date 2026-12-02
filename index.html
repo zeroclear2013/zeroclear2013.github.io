@@ -4,23 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZERO · 写点东西</title>
+<meta name="description" content="ZERO 的笔记：C++、CSP-J、ESP32 和 Godot。">
+<link rel="icon" href="assets/avatar.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
 
-  <header class="masthead">
+<header class="masthead">
+  <div class="masthead-inner">
     <a class="mark" href="index.html"><img class="avatar" src="assets/avatar.png" alt="ZERO">ZERO</a>
     <nav>
       <a href="index.html" aria-current="page">首页</a>
       <a href="about.html">关于</a>
+      <button class="theme-toggle" type="button" aria-label="切换深浅色">☾</button>
     </nav>
-  </header>
+  </div>
+</header>
+
+<div class="wrap">
 
   <section class="lede">
     <h1>写代码，也把踩过的坑写下来。</h1>
     <p>初二，在学 C++，准备 CSP-J。平时折腾 ESP32 和 Godot。这里只放笔记，不放鸡汤。</p>
   </section>
+
+  <div class="filter">
+    <input id="filter-input" type="search" placeholder="按标题找一篇" autocomplete="off" aria-label="按标题筛选文章">
+  </div>
 
   <h2 class="section-title">文 章</h2>
 
@@ -42,10 +52,14 @@
     </li>
   </ol>
 
+  <p class="empty" hidden>没有匹配的标题。</p>
+
   <footer>
     <span>© 2026 ZERO</span>
   </footer>
 
 </div>
+
+<script src="site.js"></script>
 </body>
 </html>

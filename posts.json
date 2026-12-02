@@ -1,14 +1,1 @@
-[
-  {
-    "slug": "esp32-wifi",
-    "title": "ESP32 连不上 WiFi，最后是路由器的问题"
-  },
-  {
-    "slug": "devc-pitfalls",
-    "title": "Dev-C++ 里我踩过的三个坑"
-  },
-  {
-    "slug": "prefix-sum",
-    "title": "从暴力到前缀和：一道题改了三遍"
-  }
-]
+[{"slug": "esp32-wifi", "title": "ESP32 连不上 WiFi，最后是路由器的问题"}, {"slug": "devc-pitfalls", "title": "Dev-C++ 里我踩过的三个坑"}, {"slug": "prefix-sum", "title": "从暴力到前缀和：一道题改了三遍"}]

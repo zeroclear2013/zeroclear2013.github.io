@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>写文章 · ZERO</title>
+<link rel="icon" href="assets/avatar.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .desk { padding: 48px 0 0; }
+  .desk h1 { font-size: 30px; margin: 0 0 8px; font-weight: 600; }
+  .desk .note { color: var(--muted); margin: 0 0 28px; }
+  .field { margin-bottom: 20px; }
+  .field label {
+    display: block;
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 10px 12px;
+  }
+  .field textarea {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 380px;
+    resize: vertical;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 9px 18px;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .keybox {
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+    padding: 18px 20px;
+    margin-bottom: 30px;
+  }
+  .keybox p { margin: 0 0 12px; font-size: 15px; color: var(--muted); }
+  .keybox ol { margin: 0 0 14px; padding-left: 20px; font-size: 15px; color: var(--muted); }
+  .keybox li { margin-bottom: 6px; }
+  #status {
+    margin: 18px 0 0;
+    padding: 12px 16px;
+    border-left: 2px solid var(--rule);
+    color: var(--muted);
+    font-size: 15px;
+    word-break: break-all;
+  }
+  #status[data-kind="ok"] { border-left-color: #4a7c59; color: var(--ink); }
+  #status[data-kind="err"] { border-left-color: var(--accent); color: var(--ink); }
+  #preview-frame {
+    width: 100%;
+    height: 640px;
+    border: 1px solid var(--rule);
+    margin-top: 26px;
+    background: var(--paper);
+  }
+  .hint { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="mark" href="index.html"><img class="avatar" src="assets/avatar.png" alt="ZERO">ZERO</a>
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="about.html">关于</a>
+      <button class="theme-toggle" type="button" aria-label="切换深浅色">☾</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="desk">
+    <h1>写文章</h1>
+    <p class="note">填标题和正文，点发布。页面、目录、评论区都会自动生成，不用碰代码。</p>
+
+    <div class="keybox">
+      <p>第一次用要先给一把钥匙，之后这台电脑就记住了。</p>
+      <ol>
+        <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 令牌页面</a>。</li>
+        <li>名字随便填，Repository access 选 Only select repositories，挑 <code>zeroclear2013.github.io</code>。</li>
+        <li>Permissions 里把 Repository permissions 的 Contents 设成 Read and write，然后生成。</li>
+        <li>把生成的那串复制回来，粘在下面，点保存。</li>
+      </ol>
+      <div class="field">
+        <label for="token">令牌</label>
+        <input id="token" type="password" autocomplete="off" placeholder="github_pat_… 或 ghp_…">
+      </div>
+      <div class="row">
+        <button class="btn" id="save-token" type="button">保存</button>
+        <button class="btn" id="clear-token" type="button">清除</button>
+      </div>
+      <p class="hint">令牌只存在你自己浏览器里，不会上传到别处。换电脑要重新填。不想留就点清除。</p>
+    </div>
+
+    <div class="field">
+      <label for="picker">改已有的文章</label>
+      <select id="picker"><option value="">载入已有文章…</option></select>
+    </div>
+
+    <div class="field">
+      <label for="title">标题</label>
+      <input id="title" type="text" placeholder="例如：洛谷 P1115 最大子段和">
+    </div>
+
+    <div class="field">
+      <label for="slug">文件名（英文小写、数字、短横线）</label>
+      <input id="slug" type="text" placeholder="max-subarray">
+      <p class="hint">网址就是 posts/文件名.html。填过的名字再发布就是覆盖更新。</p>
+    </div>
+
+    <div class="field">
+      <label for="body">正文</label>
+      <textarea id="body" placeholder="空一行分段。## 开头是小标题。三个反引号包起来是代码块。- 开头是列表。`反引号` 包起来是行内代码。"></textarea>
+      <p class="hint">支持：## 小标题、- 列表、1. 列表、&gt; 引用、``` 代码块、`行内代码`、**加粗**、[文字](链接)。</p>
+    </div>
+
+    <div class="row">
+      <button class="btn primary" id="publish" type="button">发布</button>
+      <button class="btn" id="preview" type="button">预览</button>
+      <button class="btn" id="remove" type="button">删除这篇</button>
+    </div>
+
+    <p id="status">填完点预览看看，满意再发布。</p>
+
+    <iframe id="preview-frame" hidden title="文章预览"></iframe>
+
+    <div class="back"><a href="index.html">← 回首页</a></div>
+  </section>
+
+  <footer>
+    <span>© 2026 ZERO</span>
+  </footer>
+</div>
+
+<script src="site.js"></script>
+<script src="write.js"></script>
+</body>
+</html>

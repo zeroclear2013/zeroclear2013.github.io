@@ -37,9 +37,35 @@
     });
   }
 
+  // 首页：列表从 posts.json 读，读不到就用页面里写死的那份
+  var list = document.querySelector('.post-list');
+  if (list) {
+    fetch('posts.json?t=' + Date.now())
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (posts) {
+        if (!posts || !posts.length) return;
+        list.innerHTML = '';
+        posts.forEach(function (p) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = 'posts/' + p.slug + '.html';
+          var span = document.createElement('span');
+          span.className = 'title';
+          span.textContent = p.title;
+          a.appendChild(span);
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+        bindFilter();
+      })
+      .catch(function () {});
+  }
+
   // 首页标题检索
-  var search = document.querySelector('#filter-input');
-  if (search) {
+  function bindFilter() {
+    var search = document.querySelector('#filter-input');
+    if (!search || search.dataset.bound) return;
+    search.dataset.bound = '1';
     var items = Array.prototype.slice.call(document.querySelectorAll('.post-list li'));
     var empty = document.querySelector('.empty');
     search.addEventListener('input', function () {
@@ -53,9 +79,37 @@
       if (empty) empty.hidden = shown !== 0;
     });
   }
+  bindFilter();
 
   var article = document.querySelector('article');
   if (!article) return;
+
+  // 上一篇下一篇：按 posts.json 的顺序算
+  var nav = document.querySelector('.post-nav');
+  if (nav) {
+    var here = location.pathname.split('/').pop();
+    fetch('../posts.json?t=' + Date.now())
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (posts) {
+        if (!posts) return;
+        var i = posts.findIndex(function (p) { return p.slug + '.html' === here; });
+        if (i < 0) return;
+        var newer = posts[i - 1];
+        var older = posts[i + 1];
+        nav.innerHTML = '';
+        var mk = function (p, cls) {
+          var a = document.createElement('a');
+          a.className = cls;
+          a.href = p.slug + '.html';
+          a.textContent = p.title;
+          return a;
+        };
+        nav.appendChild(older ? mk(older, 'prev') : document.createElement('span'));
+        nav.appendChild(newer ? mk(newer, 'next') : document.createElement('span'));
+        nav.hidden = false;
+      })
+      .catch(function () {});
+  }
 
   // 代码块：包一层容器并加复制按钮
   article.querySelectorAll('pre').forEach(function (pre) {

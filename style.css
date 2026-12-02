@@ -499,6 +499,7 @@ li code {
 
 .post-nav a:hover { border-color: var(--muted); background: var(--paper-2); }
 .post-nav .next { text-align: right; }
+.post-nav[hidden] { display: none; }
 
 /* 讨论 */
 .comments {

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 连不上 WiFi，最后是路由器的问题 · ZERO</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="mark" href="../index.html"><img class="avatar" src="../assets/avatar.png" alt="ZERO">ZERO</a>
+    <nav>
+      <a href="../index.html">首页</a>
+      <a href="../about.html">关于</a>
+    </nav>
+  </header>
+
+  <article>
+    <header>
+      <h1>ESP32 连不上 WiFi，最后是路由器的问题</h1>
+    </header>
+
+    <p>前两天想给 ESP32 加个网页，手机连上来就能看温度。代码写完，串口一直打印连接超时。试了两个晚上。</p>
+
+    <h2>先怀疑自己</h2>
+
+    <p>第一版是这样写的：</p>
+
+<pre>#include &lt;WiFi.h&gt;
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin("我的WiFi", "12345678");
+
+  int i = 0;
+  while (WiFi.status() != WL_CONNECTED &amp;&amp; i &lt; 20) {
+    delay(500);
+    Serial.print(".");
+    i++;
+  }
+
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println("连不上");
+  }
+}
+
+void loop() {}</pre>
+
+    <p>编译过了，烧进去也正常。串口一直打点，二十个点打完，打印“连不上”。</p>
+
+    <p>我先把密码重新抄了一遍。没用。又换了一块板子。还是不行。</p>
+
+    <h2>再怀疑库</h2>
+
+    <p>网上有人说要拆成两段，先 <code>WiFi.mode(WIFI_STA)</code> 再 <code>WiFi.begin</code>。我加上了，不行。还有人说改 DNS、改静态 IP、关掉省电模式。我一个个试，串口打印越来越长，结果没变。</p>
+
+    <h2>真正的原因</h2>
+
+    <p>我把手机连到同一个 WiFi 上看信号，才发现 SSID 后面跟着 5G 两个字。</p>
+
+    <p>家里路由器开了双频合一，同时还广播一个只跑 5GHz 的名字。ESP32 只认 2.4GHz，这个网络它根本看不见。换成 2.4G 那个 SSID，一秒就连上了。</p>
+
+    <p>两个晚上花在一个频段上。改代码之前，我应该先确认板子能不能看见这个网络。</p>
+
+    <h2>顺手记下两条</h2>
+
+    <ul>
+      <li>ESP32 只支持 2.4GHz，5G 频段连不上。配网络的时候先想到这一条。</li>
+      <li>串口里加一句 <code>WiFi.printDiag(Serial)</code>，能看到它扫到了哪些网络，比我这二十个点有用得多。</li>
+    </ul>
+
+    <section class="comments">
+      <h2>讨论</h2>
+      <script src="https://giscus.app/client.js"
+        data-repo="sunyulin001/sunyulin001.github.io"
+        data-repo-id="R_kgDOPyydsg"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOPyydss4DMc5c"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+    </section>
+
+    <div class="back"><a href="../index.html">← 回首页</a></div>
+  </article>
+
+  <footer>
+    <span>© 2026 ZERO</span>
+  </footer>
+
+</div>
+</body>
+</html>

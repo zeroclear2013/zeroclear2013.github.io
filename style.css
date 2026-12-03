@@ -747,3 +747,165 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
   body { background: #fff; color: #000; font-size: 12pt; }
   pre { border: 1px solid #ccc; background: #f7f7f7; }
 }
+
+/* 彩蛋：2000 年代个人站 */
+.retro-tip {
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 8px 18px;
+  border: 2px outset #ffd76a;
+  background: #ffffcc;
+  color: #993300;
+  font-family: SimSun, "宋体", serif;
+  font-size: 14px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, .35);
+}
+
+html[data-retro] {
+  --paper: #ffffff;
+  --paper-2: #eef4fb;
+  --ink: #000000;
+  --muted: #336699;
+  --rule: #7da7d9;
+  --rule-soft: #b8cfe8;
+  --accent: #cc0000;
+  --shadow: 2px 2px 0 rgba(0, 51, 102, .25);
+}
+
+html[data-retro] body {
+  font-family: SimSun, "宋体", Tahoma, serif;
+  font-size: 15px;
+  color: #000;
+  background: #c9dcf0 repeating-linear-gradient(45deg, rgba(255, 255, 255, .5) 0 6px, rgba(255, 255, 255, 0) 6px 12px);
+}
+
+html[data-retro] .wrap,
+html[data-retro] .layout {
+  background: #fff;
+  border: 1px solid #7da7d9;
+  box-shadow: 3px 3px 0 rgba(0, 51, 102, .2);
+  padding-left: 18px;
+  padding-right: 18px;
+  margin-top: 14px;
+  margin-bottom: 14px;
+}
+
+html[data-retro] .masthead {
+  background: linear-gradient(#5b9bd5, #1f5c9e);
+  border-bottom: 2px solid #123f70;
+  box-shadow: none;
+}
+
+html[data-retro] .masthead a,
+html[data-retro] .masthead .mark {
+  color: #fff;
+  text-shadow: 1px 1px 0 #123f70;
+  font-weight: bold;
+}
+
+html[data-retro] .masthead nav a:hover { color: #ffff66; }
+
+html[data-retro] .avatar {
+  border-radius: 0;
+  border: 2px solid #fff;
+  box-shadow: 1px 1px 0 #123f70;
+}
+
+html[data-retro] a { color: #0000ee; text-decoration: underline; }
+html[data-retro] a:visited { color: #551a8b; }
+html[data-retro] a:hover { color: #cc0000; }
+
+html[data-retro] .lede {
+  border-bottom: 1px dashed #7da7d9;
+  padding: 28px 0 20px;
+}
+
+html[data-retro] .lede h1,
+html[data-retro] article h1,
+html[data-retro] .project-head h1 {
+  font-family: SimHei, "黑体", SimSun, serif;
+  color: #003399;
+  letter-spacing: 0;
+  text-shadow: 1px 1px 0 #cfe0f2;
+}
+
+html[data-retro] article h2,
+html[data-retro] .section-title {
+  color: #003399;
+  font-family: SimHei, "黑体", SimSun, serif;
+  letter-spacing: 0;
+  border-left: 6px solid #5b9bd5;
+  padding-left: 8px;
+  background: linear-gradient(#f2f8ff, #dce9f8);
+}
+
+html[data-retro] .section-title { font-size: 15px; padding: 5px 8px; }
+
+html[data-retro] .post-list li { border-top: 1px dashed #b8cfe8; }
+html[data-retro] .post-list a { text-decoration: none; }
+html[data-retro] .post-list .title { color: #0000ee; text-decoration: underline; font-size: 17px; }
+html[data-retro] .post-list a::before { color: #cc0000; }
+html[data-retro] .post-list a:hover { background: #ffffcc; }
+
+html[data-retro] .promo,
+html[data-retro] .tag,
+html[data-retro] .filter input,
+html[data-retro] .theme-toggle,
+html[data-retro] .to-top,
+html[data-retro] .copy,
+html[data-retro] .post-nav a {
+  border: 2px outset #b8cfe8;
+  border-radius: 4px;
+  background: linear-gradient(#ffffff, #dbe8f7);
+  color: #003399;
+  box-shadow: none;
+}
+
+html[data-retro] .tag.on {
+  background: linear-gradient(#ffd76a, #f0a800);
+  color: #663300;
+  border-color: #f0a800;
+}
+
+html[data-retro] .promo em { color: #336699; }
+html[data-retro] .promo b { color: #cc0000; }
+
+html[data-retro] pre,
+html[data-retro] code {
+  font-family: "Courier New", SimSun, monospace;
+  background: #f4f4f4;
+  border: 1px solid #b8cfe8;
+  border-radius: 0;
+  color: #003366;
+}
+
+html[data-retro] .shot img,
+html[data-retro] .project-icon {
+  border: 2px inset #b8cfe8;
+  border-radius: 0;
+}
+
+html[data-retro] .toc-sticky,
+html[data-retro] .toc-inline {
+  border: 1px solid #7da7d9;
+  background: #f2f8ff;
+  border-radius: 0;
+}
+
+html[data-retro] footer {
+  border-top: 1px dashed #7da7d9;
+  color: #336699;
+  flex-wrap: wrap;
+}
+
+html[data-retro] footer::after {
+  content: "本站最佳浏览分辨率 1024×768";
+  width: 100%;
+  color: #666;
+}
+
+html[data-retro] .progress { background: #cc0000; }
+html[data-retro] .changelog b { color: #cc0000; }

@@ -3,6 +3,47 @@
 
   var root = document.documentElement;
 
+  // 彩蛋：连点头像六下，整站回到 2006 年
+  try {
+    if (localStorage.getItem('zero-retro') === '1') root.setAttribute('data-retro', '1');
+    if (new URLSearchParams(location.search).get('retro') === '1') root.setAttribute('data-retro', '1');
+  } catch (e) {}
+
+  var avatar = document.querySelector('.masthead .avatar');
+  if (avatar) {
+    var hits = 0;
+    var last = 0;
+    var link = avatar.closest('a');
+    if (link) {
+      link.addEventListener('click', function (ev) {
+        if (ev.target === avatar) ev.preventDefault();
+      });
+    }
+    avatar.addEventListener('click', function () {
+      var now = Date.now();
+      hits = now - last < 900 ? hits + 1 : 1;
+      last = now;
+      if (hits < 6) return;
+      hits = 0;
+      var on = root.getAttribute('data-retro') === '1';
+      if (on) root.removeAttribute('data-retro');
+      else root.setAttribute('data-retro', '1');
+      try { localStorage.setItem('zero-retro', on ? '0' : '1'); } catch (e) {}
+      var tip = document.createElement('div');
+      tip.className = 'retro-tip';
+      tip.textContent = on ? '回到现在' : '欢迎回到 2006 年';
+      document.body.appendChild(tip);
+      setTimeout(function () { tip.remove(); }, 2200);
+      var frame = document.querySelector('iframe.giscus-frame');
+      if (frame) {
+        frame.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: on ? 'preferred_color_scheme' : 'light' } } },
+          'https://giscus.app'
+        );
+      }
+    });
+  }
+
   // 主题：跟随系统，可手动切换并记住
   var saved = null;
   try { saved = localStorage.getItem('zero-theme'); } catch (e) {}

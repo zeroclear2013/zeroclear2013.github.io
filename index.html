@@ -6,6 +6,7 @@
 <title>ZERO · 写点东西</title>
 <meta name="description" content="ZERO 的笔记：C++、CSP-J、ESP32 和 Godot。">
 <link rel="icon" href="assets/avatar.png">
+<link rel="alternate" type="application/rss+xml" title="ZERO · 写点东西" href="feed.xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,6 +16,9 @@
     <a class="mark" href="index.html"><img class="avatar" src="assets/avatar.png" alt="ZERO">ZERO</a>
     <nav>
       <a href="index.html" aria-current="page">首页</a>
+      <a href="slubrunner.html">作品</a>
+      <a href="archive.html">归档</a>
+      <a href="guestbook.html">留言</a>
       <a href="about.html">关于</a>
       <button class="theme-toggle" type="button" aria-label="切换深浅色">☾</button>
     </nav>
@@ -28,9 +32,20 @@
     <p>初二，在学 C++，准备 CSP-J。平时折腾 ESP32 和 Godot。这里只放笔记，不放鸡汤。</p>
   </section>
 
+  <a class="promo" href="slubrunner.html">
+    <img src="assets/slub-icon.png" alt="">
+    <span>
+      <b>SlubRunner</b>
+      <em>我自己写的像素游戏，Godot 4，安卓和电脑都能跑。</em>
+    </span>
+    <span class="go">看看 →</span>
+  </a>
+
   <div class="filter">
-    <input id="filter-input" type="search" placeholder="按标题找一篇" autocomplete="off" aria-label="按标题筛选文章">
+    <input id="filter-input" type="search" placeholder="搜标题或正文" autocomplete="off" aria-label="搜索文章">
   </div>
+
+  <div class="tags" id="tag-bar" aria-label="按标签筛选"></div>
 
   <h2 class="section-title">文 章</h2>
 
@@ -52,10 +67,11 @@
     </li>
   </ol>
 
-  <p class="empty" hidden>没有匹配的标题。</p>
+  <p class="empty" hidden>没有匹配的文章。</p>
 
   <footer>
     <span>© 2026 ZERO</span>
+    <a href="feed.xml">RSS</a>
   </footer>
 
 </div>

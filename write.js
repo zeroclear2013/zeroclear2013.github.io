@@ -140,6 +140,9 @@
 '    <a class="mark" href="../index.html"><img class="avatar" src="../assets/avatar.png" alt="ZERO">ZERO</a>\n' +
 '    <nav>\n' +
 '      <a href="../index.html">首页</a>\n' +
+'      <a href="../slubrunner.html">作品</a>\n' +
+'      <a href="../archive.html">归档</a>\n' +
+'      <a href="../guestbook.html">留言</a>\n' +
 '      <a href="../about.html">关于</a>\n' +
 '      <button class="theme-toggle" type="button" aria-label="切换深浅色">☾</button>\n' +
 '    </nav>\n' +
@@ -249,11 +252,82 @@
     });
   }
 
+  /* ---------- 搜索索引与 RSS ---------- */
+  function plainText(md) {
+    return md
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/^#{1,6}\s*/gm, '')
+      .replace(/[`>*_]/g, '')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/^\s*[-+]\s+/gm, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function buildFeed(list, index) {
+    var site = 'https://' + OWNER + '.github.io';
+    var now = new Date().toUTCString();
+    var items = list.map(function (p) {
+      var url = site + '/posts/' + p.slug + '.html';
+      var hit = index.find(function (x) { return x.slug === p.slug; });
+      var desc = hit ? hit.text.slice(0, 160) : p.title;
+      var cats = (p.tags || []).map(function (t) { return '<category>' + esc(t) + '</category>'; }).join('');
+      return '    <item>\n' +
+        '      <title>' + esc(p.title) + '</title>\n' +
+        '      <link>' + url + '</link>\n' +
+        '      <guid isPermaLink="true">' + url + '</guid>\n' +
+        '      <description>' + esc(desc) + '</description>\n' +
+        '      ' + cats + '\n' +
+        '    </item>';
+    }).join('\n');
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<rss version="2.0">\n  <channel>\n' +
+      '    <title>ZERO · 写点东西</title>\n' +
+      '    <link>' + site + '/</link>\n' +
+      '    <description>C++、CSP-J、ESP32 和 Godot 的笔记。</description>\n' +
+      '    <language>zh-CN</language>\n' +
+      '    <lastBuildDate>' + now + '</lastBuildDate>\n' +
+      items + '\n  </channel>\n</rss>\n';
+  }
+
+  // 发完或删除完，把搜索索引和 RSS 一起刷新
+  function syncIndexes(list, entry) {
+    var searchSha = null, feedSha = null, index = [];
+    return readFile('search.json')
+      .then(function (file) {
+        if (file) { searchSha = file.sha; index = JSON.parse(b64decode(file.content)); }
+        index = index.filter(function (x) { return x.slug !== entry.slug; });
+        if (entry.text !== null) {
+          index.unshift({ slug: entry.slug, title: entry.title, tags: entry.tags, text: entry.text });
+        }
+        var order = {};
+        list.forEach(function (p, i) { order[p.slug] = i; });
+        index.sort(function (a, b) {
+          return (order[a.slug] === undefined ? 999 : order[a.slug]) - (order[b.slug] === undefined ? 999 : order[b.slug]);
+        });
+        return writeFile('search.json', JSON.stringify(index), searchSha, '更新搜索索引：' + entry.slug);
+      })
+      .then(function () { return readFile('feed.xml'); })
+      .then(function (file) {
+        if (file) feedSha = file.sha;
+        return writeFile('feed.xml', buildFeed(list, index), feedSha, '更新 RSS：' + entry.slug);
+      });
+  }
+
   /* ---------- 表单 ---------- */
   var titleInput = $('title');
   var slugInput = $('slug');
   var bodyInput = $('body');
+  var tagsInput = $('tags');
   var picker = $('picker');
+
+  function parseTags() {
+    if (!tagsInput) return [];
+    return tagsInput.value.split(/[,，、\s]+/).map(function (t) { return t.trim(); })
+      .filter(function (t, i, arr) { return t && arr.indexOf(t) === i; });
+  }
+
+  var lastList = [];
 
   titleInput.addEventListener('blur', function () {
     if (!slugInput.value.trim()) {
@@ -268,6 +342,7 @@
     return fetch('posts.json?t=' + Date.now())
       .then(function (r) { return r.json(); })
       .then(function (list) {
+        lastList = list;
         picker.innerHTML = '<option value="">载入已有文章…</option>';
         list.forEach(function (p) {
           var o = document.createElement('option');
@@ -292,6 +367,8 @@
         titleInput.value = m ? m[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>') : '';
         slugInput.value = slug;
         bodyInput.value = b64decode(file.content);
+        var meta = lastList.find(function (p) { return p.slug === slug; });
+        if (tagsInput) tagsInput.value = meta && meta.tags ? meta.tags.join('、') : '';
         say('已载入，可以直接改。', 'ok');
       });
     }).catch(function (e) { say('取回失败：' + e.message, 'err'); });
@@ -337,8 +414,10 @@
       })
       .then(function () {
         var list = manifest.list.filter(function (p) { return p.slug !== slug; });
-        list.unshift({ slug: slug, title: title });
-        return writeFile('posts.json', JSON.stringify(list, null, 2) + '\n', manifest.sha, '更新列表：' + title);
+        var tags = parseTags();
+        list.unshift({ slug: slug, title: title, tags: tags });
+        return writeFile('posts.json', JSON.stringify(list, null, 2) + '\n', manifest.sha, '更新列表：' + title)
+          .then(function () { return syncIndexes(list, { slug: slug, title: title, tags: tags, text: plainText(md) }); });
       })
       .then(function () {
         say('发布成功。GitHub 大约半分钟后刷新，届时打开 https://' + OWNER + '.github.io/posts/' + slug + '.html', 'ok');
@@ -369,12 +448,14 @@
       .then(function (file) { return file ? removeFile('posts/' + slug + '.md', file.sha, '删除底稿：' + slug) : null; })
       .then(function () {
         var list = manifest.list.filter(function (p) { return p.slug !== slug; });
-        return writeFile('posts.json', JSON.stringify(list, null, 2) + '\n', manifest.sha, '更新列表：删除 ' + slug);
+        return writeFile('posts.json', JSON.stringify(list, null, 2) + '\n', manifest.sha, '更新列表：删除 ' + slug)
+          .then(function () { return syncIndexes(list, { slug: slug, title: '', tags: [], text: null }); });
       })
       .then(function () {
         say('已删除。', 'ok');
         btn.disabled = false;
         titleInput.value = ''; slugInput.value = ''; bodyInput.value = '';
+        if (tagsInput) tagsInput.value = '';
         refreshPicker();
       })
       .catch(function (e) { say('删除失败：' + e.message, 'err'); btn.disabled = false; });

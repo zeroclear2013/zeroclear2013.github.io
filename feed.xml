@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>ZERO · 写点东西</title>
+    <link>https://zeroclear2013.github.io/</link>
+    <description>C++、CSP-J、ESP32 和 Godot 的笔记。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 03 Dec 2026 04:53:47 GMT</lastBuildDate>
+    <item>
+      <title>ESP32 连不上 WiFi，最后是路由器的问题</title>
+      <link>https://zeroclear2013.github.io/posts/esp32-wifi.html</link>
+      <guid isPermaLink="true">https://zeroclear2013.github.io/posts/esp32-wifi.html</guid>
+      <description>前两天想给 ESP32 加个网页，手机连上来就能看温度。代码写完，串口一直打印连接超时。试了两个晚上。 先怀疑自己 第一版是这样写的： 编译过了，烧进去也正常。串口一直打点，二十个点打完，打印“连不上”。 我先把密码重新抄了一遍。没用。又换了一块板子。还是不行。 再怀疑库 网上有人说要拆成两段，先 WiFi.mode(</description>
+      <category>硬件</category><category>ESP32</category>
+    </item>
+    <item>
+      <title>Dev-C++ 里我踩过的三个坑</title>
+      <link>https://zeroclear2013.github.io/posts/devc-pitfalls.html</link>
+      <guid isPermaLink="true">https://zeroclear2013.github.io/posts/devc-pitfalls.html</guid>
+      <description>这学期写洛谷的题，一直用 Dev-C++。它装起来最省事，用起来也不怎么体谅人。三个坑记下来，省得下次再卡半个小时。 中文注释一编译就报错 代码里写一句 // 计算前缀和，编译就吐一堆乱码，全是看不懂的字。把注释删掉，立刻好了。 文件存的是 UTF-8，编译器按 GBK 读，中文字节对不上，它就当语法错误报出来。两个办</description>
+      <category>工具</category><category>C++</category>
+    </item>
+    <item>
+      <title>从暴力到前缀和：一道题改了三遍</title>
+      <link>https://zeroclear2013.github.io/posts/prefix-sum.html</link>
+      <guid isPermaLink="true">https://zeroclear2013.github.io/posts/prefix-sum.html</guid>
+      <description>题目不难。给一个长度为 n 的数组，m 次询问，每次问区间 [l, r] 的和。n 和 m 都是十万。 第一版：直接加 样例过了，交上去两个点 TLE。算一下就知道：十万次询问，每次最多扫十万个数，最坏十的十次方。一分钟肯定跑不完。 第二版：预处理整张表 我想，干脆把所有区间的和都算出来存着，问的时候直接查表。 写到一</description>
+      <category>算法</category><category>C++</category>
+    </item>
+  </channel>
+</rss>

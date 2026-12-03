@@ -558,6 +558,171 @@ footer {
 .to-top.show { opacity: 1; pointer-events: auto; }
 .to-top:hover { color: var(--ink); }
 
+/* 首页作品条 */
+.promo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper-2);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+
+.promo:hover { border-color: var(--muted); }
+
+.promo img {
+  width: 44px;
+  height: 44px;
+  image-rendering: pixelated;
+  flex: none;
+}
+
+.promo span { display: block; min-width: 0; }
+.promo b { display: block; font-size: 17px; font-weight: 600; }
+
+.promo em {
+  display: block;
+  font-style: normal;
+  color: var(--muted);
+  font-size: 14.5px;
+  margin-top: 4px;
+}
+
+.promo .go {
+  margin-left: auto;
+  flex: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.promo:hover .go { color: var(--ink); }
+
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--ink); text-decoration: underline; }
+
+/* 标签 */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0;
+}
+
+.tag {
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  padding: 7px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tag:hover { color: var(--ink); border-color: var(--muted); }
+.tag.on { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+
+.tag.mini {
+  cursor: default;
+  font-size: 12px;
+  padding: 5px 9px;
+  background: transparent;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 4px 20px 3rem;
+}
+
+.snip {
+  margin: -12px 0 20px;
+  padding: 0 4px 0 3rem;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.post-list.plain { counter-reset: none; }
+.post-list.plain li { counter-increment: none; }
+.post-list.plain a { grid-template-columns: 1fr auto; padding: 18px 4px; }
+.post-list.plain a::before { content: none; }
+.post-list.plain .title { font-size: 18px; }
+
+/* 作品页 */
+.project-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 56px 0 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-icon {
+  width: 72px;
+  height: 72px;
+  image-rendering: pixelated;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper-2);
+  padding: 6px;
+  flex: none;
+}
+
+.project-head h1 { margin: 0 0 8px; font-size: 32px; font-weight: 600; }
+.project-line { margin: 0; color: var(--muted); font-size: 16px; }
+
+.shot { margin: 32px 0 0; }
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper-2);
+}
+
+.shot figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.changelog { list-style: none; padding: 0; margin: 20px 0 0; }
+
+.changelog li {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 16px;
+}
+
+.changelog li:first-child { border-top: none; }
+
+.changelog b {
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 14px;
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.notfound h1 {
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 64px;
+  letter-spacing: 0.04em;
+}
+
+.guestbook { margin-top: 36px; border-top: none; padding-top: 0; }
+
 @media (max-width: 640px) {
   body { font-size: 16.5px; }
   .lede { padding: 44px 0 32px; }
@@ -570,11 +735,15 @@ footer {
   .post-nav { grid-template-columns: 1fr; }
   .post-nav .next { text-align: left; }
   .masthead-inner { padding: 12px 20px; }
-  .masthead nav { gap: 14px; }
+  .masthead nav { gap: 12px; font-size: 13px; flex-wrap: wrap; justify-content: flex-end; }
+  .tag-row, .snip { padding-left: 2.4rem; }
+  .project-head { padding: 36px 0 22px; gap: 14px; }
+  .project-icon { width: 56px; height: 56px; }
+  .project-head h1 { font-size: 25px; }
 }
 
 @media print {
-  .masthead, .toc-side, .toc-inline, .comments, .to-top, .progress, .post-nav, .copy, .filter { display: none !important; }
+  .masthead, .toc-side, .toc-inline, .comments, .to-top, .progress, .post-nav, .copy, .filter, .tags { display: none !important; }
   body { background: #fff; color: #000; font-size: 12pt; }
   pre { border: 1px solid #ccc; background: #f7f7f7; }
 }

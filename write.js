@@ -21,13 +21,16 @@
 
   $('save-token').addEventListener('click', function () {
     try { localStorage.setItem('zero-gh-token', tokenInput.value.trim()); } catch (e) {}
-    say('令牌已存在这台电脑的浏览器里。', 'ok');
+    say('令牌已存在这台电脑的浏览器里', 'ok');
+    unlock();
   });
 
   $('clear-token').addEventListener('click', function () {
     tokenInput.value = '';
     try { localStorage.removeItem('zero-gh-token'); } catch (e) {}
-    say('令牌已清除。', 'ok');
+    var box = document.getElementById('private');
+    if (box) box.hidden = true;
+    say('令牌已清除', 'ok');
   });
 
   function token() {
@@ -316,6 +319,28 @@
       });
   }
 
+  /* ---------- 只有我能用：验过令牌才放出功能区 ---------- */
+  var privateBox = $('private');
+
+  function unlock() {
+    var t = tokenInput.value.trim();
+    if (!t) { if (privateBox) privateBox.hidden = true; return; }
+    fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, {
+      headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' }
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (repo) {
+        var allowed = !!(repo && repo.permissions && repo.permissions.push);
+        if (privateBox) privateBox.hidden = !allowed;
+        if (allowed) say('身份认过了，可以发帖', 'ok');
+        else say('这把令牌不能写这个仓库，功能区先收着', 'err');
+      })
+      .catch(function () {
+        if (privateBox) privateBox.hidden = true;
+        say('连不上 GitHub，验不了身份', 'err');
+      });
+  }
+
   /* ---------- 表单 ---------- */
   var titleInput = $('title');
   var slugInput = $('slug');
@@ -353,9 +378,10 @@
           picker.appendChild(o);
         });
       })
-      .catch(function () { say('读不到文章列表。', 'err'); });
+      .catch(function () { say('读不到文章列表', 'err'); });
   }
   refreshPicker();
+  unlock();
 
   picker.addEventListener('change', function () {
     var slug = picker.value;

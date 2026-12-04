@@ -48,8 +48,10 @@
   <div class="token-row">
     <input id="token" type="password" placeholder="GitHub 令牌，和发帖台用的是同一把" aria-label="GitHub 令牌">
     <button id="save-token" type="button">记住</button>
+    <button id="clear-token" type="button">清除</button>
   </div>
   <p class="edit-note">令牌只存在这台电脑的浏览器里，<a href="write.html">发帖台</a>那边填过这里就不用再填</p>
+  <p class="edit-note">提示 Bad credentials 就是这把令牌失效了，点清除，再去 <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener">GitHub 令牌页</a> 新建一把，勾上 repo，把生成的那串粘回来</p>
 
   <div class="editor-bar">
     <select id="page" aria-label="选页面"></select>

@@ -227,6 +227,8 @@
     }).then(function (r) {
       if (r.status === 404) return null;
       return r.json().then(function (data) {
+        if (r.status === 401) throw new Error('这把令牌失效了，点清除换一把新的');
+        if (r.status === 403) throw new Error('令牌权限不够，要能读写这个仓库的 Contents');
         if (!r.ok) throw new Error(data.message || ('HTTP ' + r.status));
         return data;
       });

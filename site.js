@@ -9,6 +9,21 @@
     if (new URLSearchParams(location.search).get('retro') === '1') root.setAttribute('data-retro', '1');
   } catch (e) {}
 
+  // 复古模式下评论区也走浅色
+  function lightComments() {
+    var f = document.querySelector('iframe.giscus-frame');
+    if (!f) return false;
+    f.contentWindow.postMessage({ giscus: { setConfig: { theme: 'light' } } }, 'https://giscus.app');
+    return true;
+  }
+  if (root.getAttribute('data-retro') === '1') {
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (lightComments() || tries > 20) clearInterval(timer);
+    }, 500);
+  }
+
   var avatar = document.querySelector('.masthead .avatar');
   if (avatar) {
     var hits = 0;
@@ -29,11 +44,6 @@
       if (on) root.removeAttribute('data-retro');
       else root.setAttribute('data-retro', '1');
       try { localStorage.setItem('zero-retro', on ? '0' : '1'); } catch (e) {}
-      var tip = document.createElement('div');
-      tip.className = 'retro-tip';
-      tip.textContent = on ? '回到现在' : '欢迎回到 2006 年';
-      document.body.appendChild(tip);
-      setTimeout(function () { tip.remove(); }, 2200);
       var frame = document.querySelector('iframe.giscus-frame');
       if (frame) {
         frame.contentWindow.postMessage(

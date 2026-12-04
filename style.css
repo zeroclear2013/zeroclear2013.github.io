@@ -749,20 +749,7 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
 }
 
 /* 彩蛋：2000 年代个人站 */
-.retro-tip {
-  position: fixed;
-  left: 50%;
-  top: 24px;
-  transform: translateX(-50%);
-  z-index: 60;
-  padding: 8px 18px;
-  border: 2px outset #ffd76a;
-  background: #ffffcc;
-  color: #993300;
-  font-family: SimSun, "宋体", serif;
-  font-size: 14px;
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, .35);
-}
+html[data-retro] .theme-toggle { display: none; }
 
 html[data-retro] {
   --paper: #ffffff;
@@ -772,6 +759,7 @@ html[data-retro] {
   --rule: #7da7d9;
   --rule-soft: #b8cfe8;
   --accent: #cc0000;
+  --code-bg: #f4f4f4;
   --shadow: 2px 2px 0 rgba(0, 51, 102, .25);
 }
 

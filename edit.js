@@ -24,6 +24,11 @@
     try { localStorage.setItem('zero-gh-token', tokenInput.value.trim()); } catch (e) {}
     say('令牌记住了', 'ok');
   });
+  $('clear-token').addEventListener('click', function () {
+    tokenInput.value = '';
+    try { localStorage.removeItem('zero-gh-token'); } catch (e) {}
+    say('令牌清掉了，重新填一把新的', 'ok');
+  });
   tokenInput.addEventListener('change', function () {
     try { localStorage.setItem('zero-gh-token', tokenInput.value.trim()); } catch (e) {}
   });
@@ -140,6 +145,8 @@
     }).then(function (r) {
       if (r.status === 404) return null;
       return r.json().then(function (d) {
+        if (r.status === 401) throw new Error('这把令牌失效了，点清除换一把新的');
+        if (r.status === 403) throw new Error('令牌权限不够，要能读写这个仓库的 Contents');
         if (!r.ok) throw new Error(d.message || ('HTTP ' + r.status));
         return d;
       });

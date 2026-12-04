@@ -53,6 +53,7 @@
   <p class="edit-note">令牌只存在这台电脑的浏览器里，<a href="write.html">发帖台</a>那边填过这里就不用再填</p>
   <p class="edit-note">提示 Bad credentials 就是这把令牌失效了，点清除，再去 <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener">GitHub 令牌页</a> 新建一把，勾上 repo，把生成的那串粘回来</p>
 
+  <div id="private" hidden>
   <div class="editor-bar">
     <select id="page" aria-label="选页面"></select>
     <button id="load" type="button">载入</button>
@@ -67,6 +68,7 @@
   <p class="edit-status" id="status"></p>
 
   <iframe id="edit-frame" title="编辑区" sandbox="allow-same-origin"></iframe>
+  </div>
 
   <p class="back"><a href="index.html">← 回首页</a></p>
 

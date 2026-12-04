@@ -19,19 +19,45 @@
     statusBox.dataset.kind = kind || 'info';
   }
 
+  /* 只有我能用：令牌验过才放出编辑区 */
+  var privateBox = $('private');
+
+  function unlock() {
+    var t = tokenInput.value.trim();
+    if (!t) { privateBox.hidden = true; return; }
+    fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, {
+      headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' }
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (repo) {
+        var allowed = !!(repo && repo.permissions && repo.permissions.push);
+        privateBox.hidden = !allowed;
+        if (allowed) say('身份认过了，选一页开始改', 'ok');
+        else say('这把令牌不能写这个仓库，编辑区先收着', 'err');
+      })
+      .catch(function () {
+        privateBox.hidden = true;
+        say('连不上 GitHub，验不了身份', 'err');
+      });
+  }
+
   try { tokenInput.value = localStorage.getItem('zero-gh-token') || ''; } catch (e) {}
   $('save-token').addEventListener('click', function () {
     try { localStorage.setItem('zero-gh-token', tokenInput.value.trim()); } catch (e) {}
     say('令牌记住了', 'ok');
+    unlock();
   });
   $('clear-token').addEventListener('click', function () {
     tokenInput.value = '';
     try { localStorage.removeItem('zero-gh-token'); } catch (e) {}
+    privateBox.hidden = true;
     say('令牌清掉了，重新填一把新的', 'ok');
   });
   tokenInput.addEventListener('change', function () {
     try { localStorage.setItem('zero-gh-token', tokenInput.value.trim()); } catch (e) {}
+    unlock();
   });
+  unlock();
 
   /* 页面清单 */
   var fixed = [

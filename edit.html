@@ -42,7 +42,7 @@
 <div class="wrap">
   <section class="lede">
     <h1>改文字</h1>
-    <p>选一页，直接在下面点进去改，改完点保存，半分钟后线上就变了</p>
+    <p>验证令牌后自动载入页面，直接点文字改，改完点"保存上线"</p>
   </section>
 
   <div class="token-row">
@@ -65,7 +65,8 @@
     <button id="save" type="button" class="primary">保存上线</button>
   </div>
 
-  <p class="edit-note">只改文字就行，别删框框和图。文章页这么改不会同步底稿，下次用发帖台载入会是旧文字，改文章建议还是走发帖台</p>
+  <p class="edit-note">首页下面那串文章标题是脚本从 posts.json 读出来重排的，在这里改标题保存后会被盖回去；要改文章标题和正文去 <a href="write.html">发帖台</a>。评论框和目录在编辑区是空的，属正常</p>
+  <p class="edit-note">保存后如果直接刷新还是旧字，不是没存上，是 GitHub Pages 有 10 分钟缓存，按 Ctrl+F5 强刷，或点保存后给你的"立刻看线上新版"链接</p>
   <p class="edit-status" id="status"></p>
 
   <iframe id="edit-frame" title="编辑区" sandbox="allow-same-origin"></iframe>

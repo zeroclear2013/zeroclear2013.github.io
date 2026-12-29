@@ -66,7 +66,7 @@
   </div>
 
   <p class="edit-note">首页下面那串文章标题是脚本从 posts.json 读出来重排的，在这里改标题保存后会被盖回去；要改文章标题和正文去 <a href="write.html">发帖台</a>，评论框和目录在编辑区是空的，属正常</p>
-  <p class="edit-note">保存后如果直接刷新还是旧字，不是没存上，是 GitHub Pages 有 10 分钟缓存，按 Ctrl+F5 强刷，或点保存后给你的"立刻看线上新版"链接</p>
+  <p class="edit-note">保存后系统会自动盯着 GitHub 打包，等线上真变成新版了才会变绿给你链接，没绿之前看到的还是旧页</p>
   <p class="edit-status" id="status"></p>
 
   <iframe id="edit-frame" title="编辑区" sandbox="allow-same-origin"></iframe>
@@ -80,6 +80,6 @@
 </div>
 
 <script src="site.js"></script>
-<script src="edit.js?v=2"></script>
+<script src="edit.js?v=3"></script>
 </body>
 </html>

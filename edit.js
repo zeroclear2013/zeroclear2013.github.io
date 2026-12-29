@@ -16,6 +16,7 @@
   var current = '';
   var dirty = false;
   var unlocked = false;
+  var scopeWarn = '';
 
   function say(msg, kind) {
     statusBox.textContent = msg;
@@ -28,15 +29,25 @@
   function unlock() {
     var t = tokenInput.value.trim();
     if (!t) { privateBox.hidden = true; unlocked = false; return; }
+    scopeWarn = '';
     fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, {
       headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' }
     })
-      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) {
+        if (!r.ok) return null;
+        var sc = r.headers.get('x-oauth-scopes');
+        if (sc !== null && sc.split(',').map(function (s) { return s.trim(); }).indexOf('repo') < 0) {
+          scopeWarn = '这把令牌没勾 repo 权限（只勾了空的），进得来存不了';
+        }
+        return r.json();
+      })
       .then(function (repo) {
-        var allowed = !!(repo && repo.permissions && repo.permissions.push);
+        var allowed = !!(repo && repo.permissions && repo.permissions.push) && !scopeWarn;
         privateBox.hidden = !allowed;
         unlocked = allowed;
-        if (allowed) {
+        if (scopeWarn) {
+          say(scopeWarn + '。点清除，去 GitHub 新建时把 repo 那个方框打勾', 'err');
+        } else if (allowed) {
           if (!current) load(pageSel.value);
           else if (!dirty) say('身份认过了，直接点字改', 'ok');
         } else {
@@ -202,45 +213,83 @@
       },
       body: body ? JSON.stringify(body) : undefined
     }).then(function (r) {
-      if (r.status === 404) return null;
+      if (r.status === 404 && method === 'GET') return null;
       return r.json().then(function (d) {
         if (r.status === 401) throw new Error('这把令牌失效了，点清除换一把新的');
         if (r.status === 403) throw new Error('令牌权限不够，要能读写这个仓库的 Contents');
-        if (!r.ok) throw new Error(d.message || ('HTTP ' + r.status));
+        if (r.status === 404) throw new Error('GitHub 拒绝写入（HTTP 404），令牌没勾 repo 权限');
+        if (!r.ok) throw new Error((d.message || '保存出错') + '（HTTP ' + r.status + '）');
         return d;
       });
     });
   }
 
+  function showViewLink(text, url) {
+    statusBox.dataset.kind = 'ok';
+    statusBox.textContent = text + ' → ';
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = '点这里看新版';
+    statusBox.appendChild(a);
+  }
+
+  function waitUntilLive(path, marker, tries) {
+    var viewUrl = SITE + path + '?v=' + Date.now();
+    say('已存进 GitHub，正在发布到网页（一般要 1 分钟左右），好了这里自动变绿，先别急着刷新…');
+    function tick(n) {
+      return fetch(viewUrl + '&t=' + n, { cache: 'no-store' })
+        .then(function (r) { return r.text(); })
+        .then(function (txt) {
+          if (txt.indexOf(marker) >= 0) {
+            showViewLink('新版已经上线了', viewUrl);
+            return true;
+          }
+          if (n >= 30) {
+            showViewLink('提交已进 GitHub，但网页还没刷出来（可能打包慢），过会儿再点', viewUrl);
+            return false;
+          }
+          return new Promise(function (res) {
+            setTimeout(function () { res(tick(n + 1)); }, 5000);
+          });
+        })
+        .catch(function () {
+          if (n >= 30) { showViewLink('提交已进 GitHub，点这里查看线上', viewUrl); return false; }
+          return new Promise(function (res) {
+            setTimeout(function () { res(tick(n + 1)); }, 5000);
+          });
+        });
+    }
+    return tick(1);
+  }
+
   $('save').addEventListener('click', function () {
+    if (scopeWarn) { say(scopeWarn + '，先换令牌再存', 'err'); return; }
     if (!current) { say('先载入一页', 'err'); return; }
     if (!tokenInput.value.trim()) { say('先填令牌', 'err'); return; }
     var btn = this;
-    var html;
-    try { html = serialize(); } catch (e) { say(e.message, 'err'); return; }
+    var rawHtml;
+    try { rawHtml = serialize(); } catch (e) { say(e.message, 'err'); return; }
     btn.disabled = true;
     say('正在保存…');
     var savedPath = current;
+    var marker = 'saved-' + Date.now().toString(36);
+    var html = rawHtml.replace('</body>', '<!-- ' + marker + ' -->\n</body>');
     req(savedPath, 'GET')
       .then(function (info) {
         var body = { message: '编辑 ' + savedPath, branch: BRANCH, content: b64encode(html) };
         if (info && info.sha) body.sha = info.sha;
         return req(savedPath, 'PUT', body);
       })
-      .then(function () {
-        dirty = false;
+      .then(function (res) {
         btn.disabled = false;
-        /* GitHub Pages 有 10 分钟 CDN 缓存，普通刷新常看到旧的，加 ?v= 绕过 */
-        var viewUrl = SITE + savedPath + '?v=' + Date.now();
-        statusBox.dataset.kind = 'ok';
-        statusBox.textContent = '已提交到 GitHub。GitHub Pages 要 10 分钟左右才彻底换缓存，想马上看就点这个 → ';
-        var a = document.createElement('a');
-        a.href = viewUrl;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = '立刻看线上新版';
-        statusBox.appendChild(a);
-        statusBox.appendChild(document.createTextNode('（不是直接开旧标签页刷新）'));
+        if (!res || !res.commit || !res.commit.sha) {
+          throw new Error('GitHub 没返回提交编号，说明没存上，再点一次试试');
+        }
+        dirty = false;
+        say('已存进 GitHub（提交 ' + res.commit.sha.slice(0, 7) + '），正在发布到网页…', 'ok');
+        waitUntilLive(savedPath, marker, 1);
       })
       .catch(function (e) {
         say('保存失败：' + e.message, 'err');

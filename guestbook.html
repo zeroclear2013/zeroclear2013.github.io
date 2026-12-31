@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>留言板 · ZERO</title>
-<meta name="description" content="给 ZERO 留言，随便说点什么，">
+<meta name="description" content="给 ZERO 留言，随便说点什么">
 <link rel="icon" href="assets/avatar.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=yuange1">
 </head>
 <body>
 
@@ -27,26 +27,41 @@
 <div class="wrap">
   <section class="lede">
     <h1>留言板</h1>
-    <p>说话不用挑文章，写在这儿就行，留言要有 GitHub 账号，评论系统靠它认人</p>
+    <p>填个昵称就能直接留言，不用注册任何账号，口令填对就上墙</p>
   </section>
 
-  <section class="comments guestbook">
-    <script src="https://giscus.app/client.js"
-            data-repo="zeroclear2013/zeroclear2013.github.io"
-            data-repo-id="R_kgDOPyydsg"
-            data-category="Announcements"
-            data-category-id="DIC_kwDOPyydss4DMc5c"
-            data-mapping="specific"
-            data-term="guestbook"
-            data-strict="0"
-            data-reactions-enabled="1"
-            data-emit-metadata="0"
-            data-input-position="top"
-            data-theme="preferred_color_scheme"
-            data-lang="zh-CN"
-            data-loading="lazy"
-            crossorigin="anonymous"
-            async></script>
+  <section class="guestbook" aria-label="匿名留言板">
+    <form id="gb-form" class="gb-form" novalidate>
+      <div class="gb-row">
+        <div class="gb-field">
+          <label for="gb-nick">昵称</label>
+          <input id="gb-nick" name="nickname" type="text" maxlength="24" autocomplete="off" placeholder="你叫什么" required>
+        </div>
+        <div class="gb-field">
+          <label for="gb-pass">口令</label>
+          <input id="gb-pass" name="pass" type="text" maxlength="32" autocomplete="off" placeholder="填同学口令" required>
+          <span class="gb-hint">同学口令是 <code>zero</code>，想换口令找 ZERO</span>
+        </div>
+      </div>
+      <div class="gb-field">
+        <label for="gb-content">留言</label>
+        <textarea id="gb-content" name="content" rows="4" maxlength="500" placeholder="随便写点什么，别写电话号码和住址哦" required></textarea>
+      </div>
+      <div class="gb-actions">
+        <button type="submit" id="gb-submit" class="gb-btn">发上去</button>
+        <span class="gb-count" id="gb-count">0 / 500</span>
+        <span class="gb-status" id="gb-status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <div class="gb-list-head">
+      <span id="gb-total" class="gb-total">留言</span>
+      <span class="gb-tools">
+        <button type="button" id="gb-refresh" class="gb-link">刷新</button>
+        <button type="button" id="gb-admin" class="gb-link">管理</button>
+      </span>
+    </div>
+    <div id="gb-list" class="gb-list"></div>
   </section>
 
   <p class="back"><a href="index.html">← 回首页</a></p>
@@ -57,5 +72,6 @@
 </div>
 
 <script src="site.js"></script>
+<script src="guestbook.js"></script>
 </body>
 </html>

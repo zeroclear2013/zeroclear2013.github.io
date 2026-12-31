@@ -1,3 +1,35 @@
+@font-face {
+  font-family: 'YUANGE Sans';
+  src: url('assets/fonts/yuange-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'YUANGE Sans';
+  src: url('assets/fonts/yuange-medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'YUANGE Sans';
+  src: url('assets/fonts/yuange-bold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'YUANGE Sans';
+  src: url('assets/fonts/yuange-bold.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --paper: #f6f4ef;
   --paper-2: #efece5;
@@ -61,7 +93,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-family: 'YUANGE Sans', 'Microsoft YaHei', sans-serif;
   font-size: 17px;
   line-height: 1.9;
   -webkit-font-smoothing: antialiased;
@@ -104,7 +136,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 15px;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -128,7 +160,7 @@ body {
 }
 
 .masthead nav a {
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 14px;
   letter-spacing: 0.04em;
   color: var(--muted);
@@ -204,7 +236,7 @@ body {
 .filter input {
   flex: 1;
   min-width: 0;
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 15px;
   color: var(--ink);
   background: var(--paper-2);
@@ -217,7 +249,7 @@ body {
 .filter input:focus { outline: none; border-color: var(--accent); }
 
 .section-title {
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -391,7 +423,7 @@ pre {
   position: absolute;
   top: 8px;
   right: 8px;
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--muted);
@@ -434,7 +466,7 @@ li code {
 }
 
 .toc-title {
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 12px;
   letter-spacing: 0.18em;
   color: var(--muted);
@@ -446,7 +478,7 @@ li code {
 .toc-list li { margin-bottom: 8px; }
 
 .toc-list a {
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 13.5px;
   line-height: 1.6;
   color: var(--muted);
@@ -469,7 +501,7 @@ li code {
 
 .toc-inline summary {
   cursor: pointer;
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 14px;
   color: var(--muted);
 }
@@ -518,7 +550,7 @@ li code {
 /* 结尾 */
 .back {
   margin-top: 40px;
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 14px;
 }
 
@@ -532,7 +564,7 @@ footer {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 13px;
   color: var(--muted);
 }
@@ -598,7 +630,7 @@ footer {
   flex: none;
   color: var(--muted);
   font-size: 14px;
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
 }
 
 .promo:hover .go { color: var(--ink); }
@@ -615,7 +647,7 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
 }
 
 .tag {
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 13px;
   line-height: 1;
   padding: 7px 12px;
@@ -695,7 +727,7 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
   margin-top: 10px;
   color: var(--muted);
   font-size: 14px;
-  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
 }
 
 .changelog { list-style: none; padding: 0; margin: 20px 0 0; }
@@ -897,3 +929,154 @@ html[data-retro] footer::after {
 
 html[data-retro] .progress { background: #cc0000; }
 html[data-retro] .changelog b { color: #cc0000; }
+
+/* 匿名留言板 */
+.guestbook { margin-top: 36px; }
+
+.gb-form {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 20px 22px;
+  margin-bottom: 36px;
+}
+
+.gb-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.gb-field { margin-bottom: 14px; }
+
+.gb-field label {
+  display: block;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.gb-field input,
+.gb-field textarea {
+  width: 100%;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 9px 12px;
+}
+
+.gb-field textarea { resize: vertical; min-height: 100px; }
+.gb-field input::placeholder,
+.gb-field textarea::placeholder { color: var(--muted); }
+.gb-field input:focus,
+.gb-field textarea:focus { outline: none; border-color: var(--accent); }
+
+.gb-hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.gb-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.gb-btn {
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  padding: 8px 22px;
+  cursor: pointer;
+}
+
+.gb-btn:disabled { opacity: 0.6; cursor: wait; }
+
+.gb-count,
+.gb-status {
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gb-status.ok { color: var(--muted); }
+.gb-status.err { color: var(--accent); }
+
+.gb-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gb-tools { display: inline-flex; gap: 14px; }
+
+.gb-link {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+.gb-link:hover { color: var(--accent); text-decoration: underline; }
+
+.gb-item {
+  padding: 16px 2px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.gb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.gb-nick { font-size: 16px; font-weight: 600; word-break: break-word; }
+.gb-time {
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+
+.gb-body {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.gb-del { display: block; margin-top: 6px; }
+
+@media (max-width: 640px) {
+  .gb-row { grid-template-columns: 1fr; gap: 0; }
+  .gb-form { padding: 16px; }
+}
+
+html[data-retro] .gb-form { border: 2px inset #b8cfe8; background: #f7fbff; border-radius: 0; }
+html[data-retro] .gb-field input,
+html[data-retro] .gb-field textarea { border: 2px inset #b8cfe8; background: #fff; color: #000; border-radius: 0; }
+html[data-retro] .gb-btn { border: 2px outset #b8cfe8; background: linear-gradient(#ffffff, #dbe8f7); color: #003399; border-radius: 2px; }
+html[data-retro] .gb-link { color: #0000ee; text-decoration: underline; }

@@ -1,30 +1,38 @@
 @font-face {
-  font-family: 'YUANGE Sans';
-  src: url('assets/fonts/yuange-regular.woff2') format('woff2');
+  font-family: 'YUANGE UI';
+  src: url('assets/fonts/yuangeui-light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'YUANGE UI';
+  src: url('assets/fonts/yuangeui-regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'YUANGE Sans';
-  src: url('assets/fonts/yuange-medium.woff2') format('woff2');
+  font-family: 'YUANGE UI';
+  src: url('assets/fonts/yuangeui-medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'YUANGE Sans';
-  src: url('assets/fonts/yuange-bold.woff2') format('woff2');
+  font-family: 'YUANGE UI';
+  src: url('assets/fonts/yuangeui-semibold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'YUANGE Sans';
-  src: url('assets/fonts/yuange-bold.woff2') format('woff2');
+  font-family: 'YUANGE UI';
+  src: url('assets/fonts/yuangeui-bold.woff2') format('woff2');
   font-weight: 700 900;
   font-style: normal;
   font-display: swap;
@@ -93,7 +101,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'YUANGE Sans', 'Microsoft YaHei', sans-serif;
+  font-family: 'YUANGE UI', 'Microsoft YaHei', sans-serif;
   font-size: 17px;
   line-height: 1.9;
   -webkit-font-smoothing: antialiased;
@@ -136,7 +144,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 15px;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -160,7 +168,7 @@ body {
 }
 
 .masthead nav a {
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 14px;
   letter-spacing: 0.04em;
   color: var(--muted);
@@ -236,7 +244,7 @@ body {
 .filter input {
   flex: 1;
   min-width: 0;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 15px;
   color: var(--ink);
   background: var(--paper-2);
@@ -249,7 +257,7 @@ body {
 .filter input:focus { outline: none; border-color: var(--accent); }
 
 .section-title {
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -423,7 +431,7 @@ pre {
   position: absolute;
   top: 8px;
   right: 8px;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--muted);
@@ -466,7 +474,7 @@ li code {
 }
 
 .toc-title {
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 12px;
   letter-spacing: 0.18em;
   color: var(--muted);
@@ -478,7 +486,7 @@ li code {
 .toc-list li { margin-bottom: 8px; }
 
 .toc-list a {
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 13.5px;
   line-height: 1.6;
   color: var(--muted);
@@ -501,7 +509,7 @@ li code {
 
 .toc-inline summary {
   cursor: pointer;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 14px;
   color: var(--muted);
 }
@@ -550,7 +558,7 @@ li code {
 /* 结尾 */
 .back {
   margin-top: 40px;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 14px;
 }
 
@@ -564,7 +572,7 @@ footer {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 13px;
   color: var(--muted);
 }
@@ -630,7 +638,7 @@ footer {
   flex: none;
   color: var(--muted);
   font-size: 14px;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
 }
 
 .promo:hover .go { color: var(--ink); }
@@ -647,7 +655,7 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
 }
 
 .tag {
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 13px;
   line-height: 1;
   padding: 7px 12px;
@@ -727,7 +735,7 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
   margin-top: 10px;
   color: var(--muted);
   font-size: 14px;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
 }
 
 .changelog { list-style: none; padding: 0; margin: 20px 0 0; }
@@ -951,7 +959,7 @@ html[data-retro] .changelog b { color: #cc0000; }
 
 .gb-field label {
   display: block;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 13.5px;
   color: var(--muted);
   margin-bottom: 6px;
@@ -960,7 +968,7 @@ html[data-retro] .changelog b { color: #cc0000; }
 .gb-field input,
 .gb-field textarea {
   width: 100%;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 15px;
   line-height: 1.6;
   color: var(--ink);
@@ -992,7 +1000,7 @@ html[data-retro] .changelog b { color: #cc0000; }
 }
 
 .gb-btn {
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 600;
   color: #fff;
@@ -1007,7 +1015,7 @@ html[data-retro] .changelog b { color: #cc0000; }
 
 .gb-count,
 .gb-status {
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 13px;
   color: var(--muted);
 }
@@ -1021,7 +1029,7 @@ html[data-retro] .changelog b { color: #cc0000; }
   align-items: center;
   border-top: 1px solid var(--rule);
   padding-top: 14px;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
   font-size: 13px;
   color: var(--muted);
 }
@@ -1036,7 +1044,7 @@ html[data-retro] .changelog b { color: #cc0000; }
   font-size: 13px;
   color: var(--muted);
   cursor: pointer;
-  font-family: 'YUANGE Sans', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: 'YUANGE UI', 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
 }
 
 .gb-link:hover { color: var(--accent); text-decoration: underline; }
